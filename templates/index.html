@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cardia — Heart Disease Risk Screening</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand">
+      <svg class="brand-mark" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15 26C15 26 3 18.8 3 10.9C3 6.5 6.4 3 10.6 3C12.9 3 15 4.2 15 4.2C15 4.2 17.1 3 19.4 3C23.6 3 27 6.5 27 10.9C27 18.8 15 26 15 26Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      </svg>
+      <span>Cardia</span>
+    </div>
+    <div class="hero-badge">Screening tool · not a diagnosis</div>
+  </div>
+
+  <div class="hero-content">
+    <p class="eyebrow">Cardiovascular Risk Assessment</p>
+    <h1>Know what your<br><span class="hl">vitals are telling you.</span></h1>
+    <p class="hero-sub">Enter thirteen clinical measurements. Our model — trained and cross‑validated on real patient records — estimates your likelihood of heart disease in seconds.</p>
+    <a href="#assessment" class="hero-cta">
+      <span>Start assessment</span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+
+  <div class="ecg-strip" aria-hidden="true">
+    <svg class="ecg-svg" id="heroEcg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path id="heroEcgPath" d="" />
+    </svg>
+    <div class="ecg-fade"></div>
+  </div>
+</header>
+
+<main>
+
+  <section class="stats-strip">
+    <div class="stat">
+      <span class="stat-num" data-mono>303</span>
+      <span class="stat-label">Patient records trained on</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" data-mono>13</span>
+      <span class="stat-label">Clinical measurements used</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" data-mono>~84%</span>
+      <span class="stat-label">Held-out test accuracy</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" data-mono>5</span>
+      <span class="stat-label">Models trained &amp; compared</span>
+    </div>
+  </section>
+
+  <section id="assessment" class="assessment">
+    <div class="section-head">
+      <p class="eyebrow">Patient Intake</p>
+      <h2>Your assessment</h2>
+      <p class="section-sub">All fields are required. Nothing you enter here is stored or sent anywhere beyond this prediction.</p>
+    </div>
+
+    <div class="stepper" id="stepper">
+      <div class="stepper-track">
+        <div class="stepper-fill" id="stepperFill"></div>
+      </div>
+      <div class="stepper-nodes">
+        <button type="button" class="stepper-node" data-target="panel-demographics">
+          <span class="stepper-dot"><span class="stepper-check">✓</span></span>
+          <span class="stepper-label">Demographics</span>
+        </button>
+        <button type="button" class="stepper-node" data-target="panel-vitals">
+          <span class="stepper-dot"><span class="stepper-check">✓</span></span>
+          <span class="stepper-label">Vitals</span>
+        </button>
+        <button type="button" class="stepper-node" data-target="panel-symptoms">
+          <span class="stepper-dot"><span class="stepper-check">✓</span></span>
+          <span class="stepper-label">Symptoms</span>
+        </button>
+        <button type="button" class="stepper-node" data-target="panel-tests">
+          <span class="stepper-dot"><span class="stepper-check">✓</span></span>
+          <span class="stepper-label">Tests</span>
+        </button>
+      </div>
+    </div>
+
+    <form id="predictionForm" novalidate>
+
+      <fieldset class="panel" id="panel-demographics" data-panel>
+        <legend class="sr-only">Demographics</legend>
+        <div class="panel-head">
+          <div class="panel-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="6.5" r="3.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 17c0-3.3 3.1-6 7-6s7 2.7 7 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div class="panel-head-text">
+            <div class="panel-eyebrow">
+              <span class="panel-index">01</span>
+              <span class="panel-status" data-panel-status>Pending</span>
+            </div>
+            <h3>Demographics</h3>
+            <p>Basic profile information</p>
+          </div>
+        </div>
+        <div class="panel-grid">
+          <div class="field">
+            <label for="age">Age <span class="unit">years</span></label>
+            <input type="number" id="age" name="age" min="1" max="120" required placeholder="e.g. 54">
+          </div>
+          <div class="field">
+            <label for="sex">Sex</label>
+            <div class="segmented" data-name="sex" data-required="true">
+              <button type="button" class="seg-btn" data-value="0">Female</button>
+              <button type="button" class="seg-btn" data-value="1">Male</button>
+            </div>
+            <input type="hidden" id="sex" name="sex" required>
+          </div>
+        </div>
+        <span class="panel-ghost" aria-hidden="true">01</span>
+      </fieldset>
+
+      <fieldset class="panel" id="panel-vitals" data-panel>
+        <legend class="sr-only">Vitals</legend>
+        <div class="panel-head">
+          <div class="panel-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M2 10.5h3.2l1.6-4 2.6 8 1.8-6.5 1.4 2.5H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="panel-head-text">
+            <div class="panel-eyebrow">
+              <span class="panel-index">02</span>
+              <span class="panel-status" data-panel-status>Pending</span>
+            </div>
+            <h3>Vitals</h3>
+            <p>Blood pressure, cholesterol &amp; heart rate</p>
+          </div>
+        </div>
+        <div class="panel-grid">
+          <div class="field">
+            <label for="trestbps">Resting blood pressure <span class="unit">mmHg</span></label>
+            <input type="number" id="trestbps" name="trestbps" min="50" max="300" required placeholder="e.g. 130">
+          </div>
+          <div class="field">
+            <label for="chol">Serum cholesterol <span class="unit">mg/dl</span></label>
+            <input type="number" id="chol" name="chol" min="50" max="700" required placeholder="e.g. 240">
+          </div>
+          <div class="field">
+            <label for="thalach">Maximum heart rate <span class="unit">bpm</span></label>
+            <input type="number" id="thalach" name="thalach" min="50" max="250" required placeholder="e.g. 150">
+          </div>
+          <div class="field">
+            <label for="fbs">Fasting blood sugar &gt; 120 mg/dl</label>
+            <div class="segmented" data-name="fbs" data-required="true">
+              <button type="button" class="seg-btn" data-value="0">No</button>
+              <button type="button" class="seg-btn" data-value="1">Yes</button>
+            </div>
+            <input type="hidden" id="fbs" name="fbs" required>
+          </div>
+        </div>
+        <span class="panel-ghost" aria-hidden="true">02</span>
+      </fieldset>
+
+      <fieldset class="panel" id="panel-symptoms" data-panel>
+        <legend class="sr-only">Cardiac symptoms</legend>
+        <div class="panel-head">
+          <div class="panel-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M2 10h2.6l1.3-3 2.2 6.5L10 5l1.6 5H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15.5" cy="10" r="1.1" fill="currentColor"/></svg>
+          </div>
+          <div class="panel-head-text">
+            <div class="panel-eyebrow">
+              <span class="panel-index">03</span>
+              <span class="panel-status" data-panel-status>Pending</span>
+            </div>
+            <h3>Cardiac symptoms</h3>
+            <p>Chest pain, angina &amp; ST depression</p>
+          </div>
+        </div>
+        <div class="panel-grid">
+          <div class="field field-wide">
+            <label for="cp">Chest pain type</label>
+            <select id="cp" name="cp" required>
+              <option value="" disabled selected>Select type</option>
+              <option value="0">Typical angina</option>
+              <option value="1">Atypical angina</option>
+              <option value="2">Non-anginal pain</option>
+              <option value="3">Asymptomatic</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="exang">Exercise-induced angina</label>
+            <div class="segmented" data-name="exang" data-required="true">
+              <button type="button" class="seg-btn" data-value="0">No</button>
+              <button type="button" class="seg-btn" data-value="1">Yes</button>
+            </div>
+            <input type="hidden" id="exang" name="exang" required>
+          </div>
+          <div class="field">
+            <label for="oldpeak">ST depression (oldpeak)</label>
+            <input type="number" step="0.1" min="0" max="10" id="oldpeak" name="oldpeak" required placeholder="e.g. 1.2">
+          </div>
+        </div>
+        <span class="panel-ghost" aria-hidden="true">03</span>
+      </fieldset>
+
+      <fieldset class="panel" id="panel-tests" data-panel>
+        <legend class="sr-only">Diagnostic tests</legend>
+        <div class="panel-head">
+          <div class="panel-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="5" y="3" width="10" height="14" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 3V2.5a1 1 0 011-1h3a1 1 0 011 1V3" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 9l1.6 1.6L12.5 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 13.5h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div class="panel-head-text">
+            <div class="panel-eyebrow">
+              <span class="panel-index">04</span>
+              <span class="panel-status" data-panel-status>Pending</span>
+            </div>
+            <h3>Diagnostic tests</h3>
+            <p>ECG, ST slope, vessels &amp; thalassemia</p>
+          </div>
+        </div>
+        <div class="panel-grid">
+          <div class="field field-wide">
+            <label for="restecg">Resting ECG result</label>
+            <select id="restecg" name="restecg" required>
+              <option value="" disabled selected>Select result</option>
+              <option value="0">Normal</option>
+              <option value="1">ST-T wave abnormality</option>
+              <option value="2">Left ventricular hypertrophy</option>
+            </select>
+          </div>
+          <div class="field field-wide">
+            <label for="slope">Slope of peak exercise ST segment</label>
+            <select id="slope" name="slope" required>
+              <option value="" disabled selected>Select slope</option>
+              <option value="0">Upsloping</option>
+              <option value="1">Flat</option>
+              <option value="2">Downsloping</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ca">Major vessels colored by fluoroscopy</label>
+            <select id="ca" name="ca" required>
+              <option value="" disabled selected>Select count</option>
+              <option value="0">0</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="thal">Thalassemia</label>
+            <select id="thal" name="thal" required>
+              <option value="" disabled selected>Select type</option>
+              <option value="0">Unknown</option>
+              <option value="1">Normal</option>
+              <option value="2">Fixed defect</option>
+              <option value="3">Reversible defect</option>
+            </select>
+          </div>
+        </div>
+        <span class="panel-ghost" aria-hidden="true">04</span>
+      </fieldset>
+
+      <div class="submit-row">
+        <button type="submit" class="predict-btn" id="predictBtn">
+          <span class="btn-label">Run assessment</span>
+          <svg class="btn-pulse" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 9H5.5L7 4L10.5 14L12 9H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="submit-hint" id="submitHint">Complete all fields above to continue.</p>
+      </div>
+    </form>
+
+    <div id="result" class="result" hidden>
+      <div class="monitor">
+        <div class="monitor-top">
+          <div class="monitor-label">
+            <span class="dot" id="resultDot"></span>
+            <span>Live readout</span>
+          </div>
+          <span class="monitor-model" id="modelUsed" data-mono></span>
+        </div>
+
+        <svg class="monitor-ecg" id="resultEcg" viewBox="0 0 1200 160" preserveAspectRatio="none">
+          <path id="resultEcgPath" d=""/>
+        </svg>
+
+        <div class="monitor-readout">
+          <div class="readout-figure">
+            <div class="readout-number" id="probNumber" data-mono>—</div>
+            <div class="readout-caption" id="riskLevel">Awaiting data</div>
+          </div>
+          <div class="readout-gauge">
+            <svg width="130" height="130" viewBox="0 0 130 130">
+              <circle cx="65" cy="65" r="54" class="gauge-track"/>
+              <circle cx="65" cy="65" r="54" class="gauge-fill" id="gaugeFill"/>
+            </svg>
+          </div>
+        </div>
+
+        <p class="diagnosis-line" id="diagnosisLine"></p>
+
+        <div class="disclaimer">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 5.5V9M8 11.2H8.008M14.5 8A6.5 6.5 0 111.5 8a6.5 6.5 0 0113 0Z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p>This is a statistical screening aid, not a diagnosis. It was trained on 303 patient records and is correct roughly 84 out of 100 times on unseen patients — it can and sometimes will be wrong. Consult a healthcare professional for an actual diagnosis, especially if this result concerns you.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="errorBox" class="error-box" hidden></div>
+  </section>
+
+  <footer class="site-footer">
+    <span>Cardia — educational screening tool. Not a substitute for professional medical advice.</span>
+  </footer>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
